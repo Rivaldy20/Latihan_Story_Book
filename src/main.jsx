@@ -1,20 +1,26 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import { CoverSlide } from './components/CoverSlide';
-import { sampleAgenda } from './components/sampleData';
+import Login from './components/login.jsx';
 import './styles/theme.css';
+
+const handleLogin = async ({ username, password }) => {
+  console.log('Login payload:', { username, password });
+
+  // TODO: Ganti bagian ini dengan integrasi API login Anda.
+  // Contoh:
+  // const response = await fetch('/api/login', {
+  //   method: 'POST',
+  //   headers: { 'Content-Type': 'application/json' },
+  //   body: JSON.stringify({ username, password }),
+  // });
+  //
+  // if (!response.ok) {
+  //   throw new Error('Login gagal');
+  // }
+};
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <CoverSlide
-      dayLabel="Day 4 of 4"
-      titleMain="Design Literacy"
-      titleAccent="Review & Storybook"
-      subtitle="A Storybook-ready version of your presentation design system."
-      agenda={sampleAgenda}
-      duration="8 Hours"
-      sessions="3 + Mini-Project"
-      level="Mid-Level Dev"
-    />
+    <Login onSubmit={handleLogin} />
   </React.StrictMode>
 );
