@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 
 /**
  * Login.jsx
@@ -7,8 +7,8 @@ import React, { useState } from 'react';
  */
 export default function Login({ onSubmit }) {
   const [formData, setFormData] = useState({
-    username: '',
-    password: '',
+    username: "",
+    password: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -27,10 +27,10 @@ export default function Login({ onSubmit }) {
     try {
       setIsSubmitting(true);
 
-      if (typeof onSubmit === 'function') {
+      if (typeof onSubmit === "function") {
         await onSubmit(formData);
       } else {
-        console.log('Login payload:', formData);
+        console.log("Login payload:", formData);
       }
     } finally {
       setIsSubmitting(false);
@@ -41,7 +41,7 @@ export default function Login({ onSubmit }) {
     <main className="login-page">
       <section className="login-card" aria-labelledby="login-title">
         <div className="login-header">
-          <p className="login-eyebrow">Welcome back</p>
+          <p className="login-eyebrow">Welcome back guys</p>
           <h1 id="login-title">Login</h1>
           <p className="login-subtitle">
             Masuk untuk melanjutkan ke dashboard Anda.
@@ -77,8 +77,12 @@ export default function Login({ onSubmit }) {
             />
           </div>
 
-          <button className="login-button" type="submit" disabled={isSubmitting}>
-            {isSubmitting ? 'Memproses...' : 'Login'}
+          <button
+            className="login-button"
+            type="submit"
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? "Memproses..." : "Login"}
           </button>
         </form>
 
